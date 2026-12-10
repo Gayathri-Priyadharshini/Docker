@@ -6,12 +6,17 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'Code checked out from GitHub'
+                sh 'pwd'
+                sh 'ls -la'
+                sh 'find . -name Dockerfile'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t gayathrik24/django-todo:latest .'
+                dir('django-todo-app') {
+                    sh 'docker build -t gayathrik24/django-todo:latest .'
+                }
             }
         }
     }
