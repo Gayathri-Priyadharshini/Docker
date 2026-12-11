@@ -35,7 +35,7 @@ pipeline {
             steps {
                 sh '''
                 ssh -o StrictHostKeyChecking=no ubuntu@3.107.223.52 "
-                cd /root/django/Docker/django-todo-app &&
+                cd /home/ubuntu/django/Docker/django-todo-app &&
                 docker compose pull &&
                 docker compose up -d
                 "
