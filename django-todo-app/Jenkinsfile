@@ -34,8 +34,8 @@ pipeline {
         stage('Deploy to EC2') {
             steps {
                 sh '''
-                ssh -o StrictHostKeyChecking=no ubuntu@3.104.118.220
-                cd /root/django/Docker/django-todo-app/
+                ssh -o StrictHostKeyChecking=no ubuntu@3.104.118.220 "
+                cd /root/django/Docker/django-todo-app &&
                 docker compose pull &&
                 docker compose up -d
                 "
