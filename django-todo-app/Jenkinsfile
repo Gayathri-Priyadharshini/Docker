@@ -1,21 +1,32 @@
 pipeline {
     agent any
 
-    stages {
+    environment {
+        IMAGE_NAME = "gayathrik24/django-todo"
+    }
 
-        stage('Checkout') {
-            steps {
-                echo 'Code checked out from GitHub'
-                sh 'pwd'
-                sh 'ls -la'
-                sh 'find . -name Dockerfile'
-            }
-        }
+    stages {
 
         stage('Build Docker Image') {
             steps {
                 dir('django-todo-app') {
-                    sh 'docker build -t gayathrik24/django-todo:latest .'
+                    sh 'docker build -t $IMAGE_NAME:latest .'
+                }
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+
+                    sh '''
+                    echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                    docker push $IMAGE_NAME:latest
+                    '''
                 }
             }
         }
